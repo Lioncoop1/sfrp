@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Francisco Roleplay | ERLC Server</title>
+  <meta name="description" content="Join San Francisco Roleplay (SFRP) — a realistic ERLC server featuring police, fire/EMS, DOT, and civilian roleplay. Apply today and patrol with us!" />
+  <!-- ORANGE SF FAVICON -->
+  <link rel="icon" href="Untitled design (9).png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0e0f12; /* page background */
+      --panel:#14161b; /* cards/nav */
+      --panel-2:#0c0d11; /* deeper */
+      --text:#e7e9ee; /* base text */
+      --muted:#b6bcc9; /* secondary text */
+      --brand:#ff7a00; /* ORANGE brand */
+      --brand-2:#ffb347; /* ORANGE glow */
+      --line:#262a33; /* borders */
+      --warn:#ffb020;
+      --danger:#ff5d5d;
+      --ok:#1ec06a;
+      --shadow: 0 10px 30px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(1200px 600px at 100% -10%, rgba(255,122,0,.12), transparent 60%),
+        radial-gradient(900px 500px at -10% 0%, rgba(255,179,71,.10), transparent 50%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      letter-spacing:.2px;
+    }
+    a{color:var(--brand); text-decoration:none}
+    a:hover{color:var(--brand-2)}
+    img{max-width:100%; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* NAV */
+    nav{
+      position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--panel) 80%, transparent);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800}
+    .brand-logo{width:40px; height:40px; border-radius:12px; background:var(--brand);
+      display:grid; place-items:center; color:#fff; font-weight:800; box-shadow:var(--shadow)}
+    .brand span{font-size:1.1rem}
+    .nav-links{display:flex; align-items:center; gap:18px}
+    .nav-links a{padding:8px 12px; border-radius:12px; color:var(--muted)}
+    .nav-links a:hover{background:var(--panel-2); color:var(--text)}
+    .cta{background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#1a0f06; font-weight:800; padding:10px 14px; border-radius:14px}
+    .cta:hover{filter:brightness(1.08)}
+
+    /* HERO */
+    .hero{padding:64px 0 36px}
+    .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center}
+    .eyebrow{color:var(--brand-2); font-weight:700; letter-spacing:.3px; text-transform:uppercase; font-size:.78rem}
+    h1{font-size: clamp(32px, 5vw, 56px); line-height:1.06; margin:10px 0 14px}
+    .lead{font-size: clamp(15px, 2.2vw, 18px); color:var(--muted)}
+    .hero-actions{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border:1px solid var(--line); border-radius:14px; background:var(--panel)}
+    .btn:hover{border-color:var(--brand);}
+    .btn.primary{border:none; background:linear-gradient(135deg, var(--brand), var(--brand-2)); color:#1a0f06; font-weight:800}
+
+    .hero-art{background:linear-gradient(180deg, rgba(255,122,0,.12), transparent 60%), var(--panel); border:1px solid var(--line); padding:12px; border-radius:var(--radius); box-shadow:var(--shadow)}
+    .img-frame{overflow:hidden; border-radius:14px; border:1px solid var(--line)}
+    .caption{font-size:.88rem; color:var(--muted); margin-top:8px}
+
+    /* SECTION */
+    section{padding:46px 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:14px; margin-bottom:16px}
+    h2{font-size: clamp(22px, 3.6vw, 34px); margin:0}
+    .kicker{color:var(--muted)}
+
+    /* CARDS */
+    .cards{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+    .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+    .card h3{margin:.2rem 0 .4rem; font-size:1.08rem}
+    .pill{display:inline-block; font-size:.74rem; padding:4px 8px; border-radius:999px; background:#1b130b; border:1px solid #3d2713; color:#ffd9b0}
+    .meta{font-size:.9rem; color:var(--muted)}
+
+    /* GALLERY */
+    .gallery{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px}
+    .gallery img{aspect-ratio:16/10; object-fit:cover; border-radius:12px; border:1px solid var(--line)}
+
+    /* TIMELINE */
+    .timeline{display:grid; grid-template-columns:1fr; gap:12px}
+    .t-item{display:grid; grid-template-columns:100px 1fr; gap:12px; align-items:start}
+    .t-item .badge{display:inline-grid; place-items:center; width:100px; height:48px; border-radius:12px; border:1px solid var(--line); background:var(--panel-2); font-weight:700}
+
+    /* ACCORDION */
+    .faq{display:grid; gap:10px}
+    .faq details{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px}
+    .faq summary{cursor:pointer; font-weight:600}
+    .faq p{color:var(--muted)}
+
+    /* FOOTER */
+    footer{padding:30px 0 40px; border-top:1px solid var(--line); background:linear-gradient(180deg, transparent, rgba(0,0,0,.25))}
+    .fgrid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px}
+    .small{font-size:.9rem; color:var(--muted)}
+
+    /* RESPONSIVE */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:repeat(3, 1fr)}
+      .t-item{grid-template-columns:80px 1fr}
+    }
+    @media (max-width: 640px){
+      .nav-links{display:none}
+      .cards{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2, 1fr)}
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">
+        <img src="Untitled design (9).png" alt="" width="60">
+        <span>San Francisco Roleplay</span>
+      </a>
+      <div class="nav-links">
+        <a href="https://discord.gg/pAq3KNQuym">About</a>
+        <a href="https://discord.gg/pAq3KNQuym">Departments</a>
+        <a href="https://discord.gg/pAq3KNQuym">Join</a>
+        <a href="https://discord.gg/pAq3KNQuym">Rules</a>
+        <a href="https://discord.gg/pAq3KNQuym">Gallery</a>
+        <a href="https://discord.gg/pAq3KNQuym">FAQ</a>
+        <a class="cta" href="https://discord.gg/pAq3KNQuym">Join Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">ERLC Community • Realistic RP</div>
+        <h1>San Francisco Roleplay (SFRP)</h1>
+        <p class="lead">A serious-yet-fun Emergency Response: Liberty County server. Police, Fire/EMS, DOT, and Civ. Active staff, clean comms, and frequent patrols. Start your application in under a minute.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://discord.gg/pAq3KNQuym">Join</a>
+          <a class="btn" href="https://discord.gg/pAq3KNQuym">Explore Departments</a>
+        </div>
+        <p class="small" style="margin-top:8px">Community Code: <code id="srv-code">SFRP-1207</code> <button class="btn" id="copy-code" aria-label="Copy community code">Copy</button>
+        <span id="copy-status" class="small" style="margin-left:8px; color:var(--brand-2);"></span></p>
+      </div>
+
+      <div class="hero-art">
+        <div class="img-frame">
+          <!-- HERO_IMAGE (ORANGE PLACEHOLDER) -->
+          <img alt="" src="Untitled design (9).png" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>What is SFRP?</h2>
+        <div class="kicker">Serious RP • Friendly members • Active staff</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="pill">Whitelisted</span>
+          <h3>Structured Patrols</h3>
+          <p class="meta">Daily sessions with trained command leads. Balanced scenes, no chaos.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Professional</span>
+          <h3>Departments & Training</h3>
+          <p class="meta">LEO, Fire/EMS, DOT, and Civ. Clear SOPs, short academies, and FTO ride-alongs.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Welcoming</span>
+          <h3>Community First</h3>
+          <p class="meta">Helpful staff, fair rules, and a zero-toxicity policy. New to RP? We’ll help.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section id="depts">
+    <div class="container">
+      <div class="section-head">
+        <h2>Departments</h2>
+        <div class="kicker">Pick your path — or go Civ!</div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="img-frame" style="margin-bottom:10px">
+            <!-- LEO_IMAGE -->
+            <img alt="" src="Untitled design (13).png" height="140"/>
+          </div>
+          <h3>Law Enforcement</h3>
+          <p class="meta">Pursuits, traffic, scene control. Realistic radio & penal code.</p>
+        </article>
+        <article class="card">
+          <div class="img-frame" style="margin-bottom:10px">
+            <!-- FIRE_IMAGE -->
+            <img alt="" src="Untitled design (71).png"/>
+          </div>
+          <h3>Fire / EMS</h3>
+          <p class="meta">Rescues, extractions, fireground ops, and coordinated medical response.</p>
+        </article>
+        <article class="card">
+          <div class="img-frame" style="margin-bottom:10px">
+            <!-- DOT_IMAGE -->
+            <img alt="SFRP DOT Placeholder" src="Screenshot 2025-08-13 091156.png"/>
+          </div>
+          <h3>Department of Transport</h3>
+          <p class="meta">Keep roads safe: cones, tows, lane closures, recovery support.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="rules">
+    <div class="container">
+      <div class="section-head">
+        <h2>Quick Rules</h2>
+        <div class="kicker">Full SOPs available after approval</div>
+      </div>
+      <ul class="small" style="margin:0; padding-left:20px">
+        <li>No FailRP, RDM, VDM, or meta-gaming.</li>
+        <li>Respect staff and follow scene commands.</li>
+        <li>Use clear comms; avoid spam and soundboards.</li>
+        <li>Stick to department SOPs; stay within your role.</li>
+        <li>Keep it fun and realistic for everyone.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Gallery</h2>
+        <div class="kicker">Moments from the server</div>
+      </div>
+      <div class="gallery">
+        <!-- GALLERY_IMAGE_1 -->
+        <img alt="Gallery image 1 placeholder" src="Untitled design (71).png"/>
+        <!-- GALLERY_IMAGE_2 -->
+        <img alt="Gallery image 2 placeholder" src="Untitled design (14).png"/>
+        <!-- GALLERY_IMAGE_3 -->
+        <img alt="Gallery image 3 placeholder" src="Screenshot 2025-08-08 120247.png"/>
+        <!-- GALLERY_IMAGE_4 -->
+        <img alt="Gallery image 4 placeholder" src="Untitled design (13).png"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAFF / TIMELINE -->
+  <section id="staff">
+    <div class="container">
+      <div class="section-head">
+        <h2>Server Team</h2>
+        <div class="kicker">Here to keep scenes smooth</div>
+      </div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="badge">Owner</div>
+          <div class="card">
+            <h3>Lioncoop1</h3>
+            <p class="meta">Community lead, final say on policies, events and partnerships.</p>
+          </div>
+        </div>
+        <div class="t-item">
+          <div class="badge">Co-owner</div>
+          <div class="card">
+            <h3>ff.james</h3>
+            <p class="meta">Department oversight, SOP updates, patrol command.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>FAQ</h2>
+        <div class="kicker">Answers to common questions</div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>What are the minimum requirements?</summary>
+          <p>Be respectful, follow instructions, and have a mic for comms. Prior RP experience helps but is not required.</p>
+        </details>
+        <details>
+          <summary>How long does the application take?</summary>
+          <p>Usually under 24 hours. You’ll get a ping in Discord once it’s reviewed.</p>
+        </details>
+        <details>
+          <summary>Can I switch departments?</summary>
+          <p>Yes. Submit a transfer request in Discord. Quick refresher training may be required.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container fgrid">
+      <div>
+        <div class="brand" style="margin-bottom:8px">
+          <img src="Untitled design (9).png" alt="" width="60">
+          <span>San Francisco Roleplay</span>
+        </div>
+        <p class="small">Unofficial roleplay community for Emergency Response: Liberty County. Not affiliated with Roblox or ER:LC developers.</p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Links</h4>
+        <p class="small"><a href="#apply">Apply</a><br><a href="#rules">Rules</a><br><a href="#faq">FAQ</a></p>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px">Contact</h4>
+        <p class="small">Discord: <a href="#" id="footer-discord">discord.gg/yourlink</a><br>Email: staff@sfrp.example</p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:12px">
+      <p class="small">© <span id="year"></span> San Francisco Roleplay (SFRP)</p>
+      <a class="small" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Copy community code
+    document.getElementById('copy-code').addEventListener('click', () => {
+      const code = document.getElementById('srv-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        document.getElementById('copy-status').textContent = 'Copied!';
+        setTimeout(()=>document.getElementById('copy-status').textContent='', 1500);
+      });
+    });
+
+    // Fake Discord copy
+    document.getElementById('copy-discord').addEventListener('click', () => {
+      const invite = 'https://discord.gg/pAq3KNQuym';
+      navigator.clipboard.writeText(invite).then(() => {
+        const el = document.getElementById('copy-discord-status');
+        el.textContent = 'Invite copied! Paste it to share.';
+        setTimeout(()=> el.textContent = '', 1800);
+      })
+    })
+
+    // Live status mock
+    function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+    const playersEl = document.getElementById('players');
+    const nextPatrolEl = document.getElementById('next-patrol');
+    function tick(){
+      playersEl.textContent = rand(6, 24);
+      const now = new Date();
+      const next = new Date(now.getTime() + (rand(30,180))*60000);
+      nextPatrolEl.textContent = next.toLocaleString([], {hour:'2-digit', minute:'2-digit'}) + ' today';
+    }
+    tick(); setInterval(tick, 6000);
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
